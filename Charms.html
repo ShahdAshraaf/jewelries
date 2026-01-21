@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Charms Collection - Aura Jewelry Boutique</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="script.js" defer></script>
+</head>
+<body class="bg-white">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center">
+                        <a href="index.html" class="h-12 w-12 bg-pink-500 rounded-full flex items-center justify-center text-white font-bold text-xl">
+                            LJ
+                        </a>
+                        <span class="ml-3 text-2xl heading-font text-pink-600">Aura Jewels</span>
+                    </div>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-pink-600 px-3 py-2 text-sm font-medium">Home</a>
+                    <a href="collections.html" class="text-gray-700 hover:text-pink-600 px-3 py-2 text-sm font-medium">Collections</a>
+                    <a href="rings.html" class="text-gray-700 hover:text-pink-600 px-3 py-2 text-sm font-medium">Rings</a>
+                    <a href="necklaces.html" class="text-gray-700 hover:text-pink-600 px-3 py-2 text-sm font-medium">Necklaces</a>
+                    <a href="earrings.html" class="text-gray-700 hover:text-pink-600 px-3 py-2 text-sm font-medium">Earrings</a>
+                    <a href="charms.html" class="text-pink-600 px-3 py-2 text-sm font-medium border-b-2 border-pink-600">Charms</a>
+                    <a href="bracelets.html" class="text-gray-700 hover:text-pink-600 px-3 py-2 text-sm font-medium">Bracelets</a>
+                    <a href="about.html" class="text-gray-700 hover:text-pink-600 px-3 py-2 text-sm font-medium">About</a>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <button class="p-2 text-gray-600 hover:text-pink-600">
+                        <i class="fas fa-search text-lg"></i>
+                    </button>
+                    <button class="p-2 text-gray-600 hover:text-pink-600 relative" onclick="toggleCart()">
+                        <i class="fas fa-shopping-bag text-lg"></i>
+                        <span class="absolute -top-1 -right-1 bg-pink-600 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center" id="cart-count">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Charms Header -->
+    <section class="bg-pink-50 py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold heading-font text-gray-800 mb-4">Charms Collection</h1>
+            <p class="text-xl text-gray-600">Personalize your style with our exquisite charm collection</p>
+        </div>
+    </section>
+
+    <!-- Charms Products -->
+    <section class="py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold heading-font text-gray-800 mb-8 text-center">Jewelry Collection</h2>
+            
+            <!-- Horizontal Scrollable Product Row -->
+            <div class="product-row-container">
+                <div class="product-row">
+                    <!-- Charm Product 1 -->
+                    <div class="product-card-square bg-white rounded-2xl shadow-lg overflow-hidden group" data-price="250">
+                        <div class="product-image-container">
+                            <img src="https://placehold.co/600x400" alt="Heart-shaped gold charm with diamond accents and intricate engraving details" class="product-image" onerror="this.style.display='none'">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Golden Heart Charm</h3>
+                            <p class="product-description">Symbol of love with diamond accents</p>
+                            <div class="product-rating">
+                                <div class="stars">
+                                    <i class="far fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                </div>
+                            </div>
+                            <div class="product-price">$250</div>
+                            <button class="add-to-cart-btn" onclick="addToCart('Golden Heart Charm', 250)">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Charm Product 2 -->
+                    <div class="product-card-square bg-white rounded-2xl shadow-lg overflow-hidden group" data-price="320">
+                        <div class="product-image-container">
+                            <img src="https://placehold.co/600x400" alt="Star-shaped silver charm with moonstone center and sparkling crystal details" class="product-image" onerror="this.style.display='none'">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Starlight Wish Charm</h3>
+                            <p class="product-description">Magical star charm with moonstone</p>
+                            <div class="product-rating">
+                                <div class="stars">
+                                    <i class="far fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                </div>
+                            </div>
+                            <div class="product-price">$320</div>
+                            <button class="add-to-cart-btn" onclick="addToCart('Starlight Wish Charm', 320)">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Charm Product 3 -->
+                    <div class="product-card-square bg-white rounded-2xl shadow-lg overflow-hidden group" data-price="280">
+                        <div class="product-image-container">
+                            <img src="https://placehold.co/600x400" alt="Butterfly-shaped charm with enamel wings and small diamond body details" class="product-image" onerror="this.style.display='none'">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Enamel Butterfly Charm</h3>
+                            <p class="product-description">Colorful butterfly with diamond body</p>
+                            <div class="product-rating">
+                                <div class="stars">
+                                    <i class="far fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                </div>
+                            </div>
+                            <div class="product-price">$280</div>
+                            <button class="add-to-cart-btn" onclick="addToCart('Enamel Butterfly Charm', 280)">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Charm Product 4 -->
+                    <div class="product-card-square bg-white rounded-2xl shadow-lg overflow-hidden group" data-price="190">
+                        <div class="product-image-container">
+                            <img src="https://placehold.co/600x400" alt="Initial letter charm in gold with personalized engraving options and secure clasp" class="product-image" onerror="this.style.display='none'">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Personalized Initial Charm</h3>
+                            <p class="product-description">Custom initial with engraving</p>
+                            <div class="product-rating">
+                                <div class="stars">
+                                    <i class="far fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                </div>
+                            </div>
+                            <div class="product-price">$190</div>
+                            <button class="add-to-cart-btn" onclick="addToCart('Personalized Initial Charm', 190)">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Charm Product 5 -->
+                    <div class="product-card-square bg-white rounded-2xl shadow-lg overflow-hidden group" data-price="350">
+                        <div class="product-image-container">
+                            <img src="https://placehold.co/600x400" alt="Birthstone charm with month-specific gemstone setting in gold bezel with diamond halo" class="product-image" onerror="this.style.display='none'">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Birthstone Circle Charm</h3>
+                            <p class="product-description">Monthly birthstone with diamond halo</p>
+                            <div class="product-rating">
+                                <div class="stars">
+                                    <i class="far fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                </div>
+                            </div>
+                            <div class="product-price">$350</div>
+                            <button class="add-to-cart-btn" onclick="addToCart('Birthstone Circle Charm', 350)">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Charm Product 6 -->
+                    <div class="product-card-square bg-white rounded-2xl shadow-lg overflow-hidden group" data-price="420">
+                        <div class="product-image-container">
+                            <img src="https://placehold.co/600x400" alt="Angel wing charm in sterling silver with gold plating and small diamond accents on feather details" class="product-image" onerror="this.style.display='none'">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Angel Wing Protection Charm</h3>
+                            <p class="product-description">Sterling silver with gold plating</p>
+                            <div class="product-rating">
+                                <div class="stars">
+                                    <i class="far fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                </div>
+                            </div>
+                            <div class="product-price">$420</div>
+                            <button class="add-to-cart-btn" onclick="addToCart('Angel Wing Protection Charm', 420)">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Charm Product 7 -->
+                    <div class="product-card-square bg-white rounded-2xl shadow-lg overflow-hidden group" data-price="380">
+                        <div class="product-image-container">
+                            <img src="https://placehold.co/600x400" alt="Tree of life charm with intricate branches and leaves in gold with small gemstone accents" class="product-image" onerror="this.style.display='none'">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Tree of Life Charm</h3>
+                            <p class="product-description">Intricate tree design with gemstones</p>
+                            <div class="product-rating">
+                                <div class="stars">
+                                    <i class="far fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                </div>
+                            </div>
+                            <div class="product-price">$380</div>
+                            <button class="add-to-cart-btn" onclick="addToCart('Tree of Life Charm', 380)">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Charm Product 8 -->
+                    <div class="product-card-square bg-white rounded-2xl shadow-lg overflow-hidden group" data-price="290">
+                        <div class="product-image-container">
+                            <img src="https://placehold.co/600x400" alt="Infinity symbol charm in rose gold with diamond center and elegant curves" class="product-image" onerror="this.style.display='none'">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Infinity Love Charm</h3>
+                            <p class="product-description">Rose gold infinity with diamond</p>
+                            <div class="product-rating">
+                                <div class="stars">
+                                    <i class="far fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                </div>
+                            </div>
+                            <div class="product-price">$290</div>
+                            <button class="add-to-cart-btn" onclick="addToCart('Infinity Love Charm', 290)">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation Arrows -->
+            <div class="product-navigation">
+                <button class="nav-arrow nav-arrow-left" onclick="scrollProducts('left')">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="nav-arrow nav-arrow-right" onclick="scrollProducts('right')">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Charm Bracelets Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold heading-font text-gray-800 mb-4">Complete Your Look</h2>
+                <p class="text-xl text-gray-600">Beautiful bracelets to showcase your charms</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <img src="https://placehold.co/600x400" alt="Gold charm bracelet with multiple charms attached, displayed on velvet background with elegant lighting" class="rounded-lg shadow-xl" onerror="this.style.display='none'">
+                </div>
+                <div>
+                    <h3 class="text-3xl font-bold heading-font text-gray-800 mb-6">Create Your Story</h3>
+                    <p class="text-lg text-gray-600 mb-6">
+                        Our charm bracelets are designed to tell your unique story. Mix and match charms to create a personalized piece that reflects your journey, memories, and special moments.
+                    </p>
+                    <p class="text-lg text-gray-600 mb-8">
+                        Each bracelet is crafted with the same attention to detail and quality that defines all Luxury Jewels pieces, ensuring your story is beautifully told for years to come.
+                    </p>
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-pink-600 mb-2">18K Gold</div>
+                            <div class="text-sm text-gray-600">Bracelets</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-pink-600 mb-2">Sterling Silver</div>
+                            <div class="text-sm text-gray-600">Options</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-6">
+                        <a href="index.html" class="h-10 w-10 bg-pink-600 rounded-full flex items-center justify-center text-white font-bold">
+                            LJ
+                        </a>
+                        <span class="ml-3 text-xl heading-font">Aura Jewelery</span>
+                    </div>
+                    <p class="text-gray-400 mb-4">Creating timeless pieces for life's special moments.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-pink-400"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-pink-400"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-pink-400"><i class="fab fa-pinterest-p"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-pink-400"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Shop</h3>
+                    <ul class="space-y-2">
+                        <li><a href="collections.html" class="text-gray-400 hover:text-white">All Jewelry</a></li>
+                        <li><a href="collections.html" class="text-gray-400 hover:text-white">New Arrivals</a></li>
+                        <li><a href="collections.html" class="text-gray-400 hover:text-white">Best Sellers</a></li>
+                        <li><a href="collections.html" class="text-gray-400 hover:text-white">Sale</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Information</h3>
+                    <ul class="space-y-2">
+                        <li><a href="about.html" class="text-gray-400 hover:text-white">About Us</a></li>
+                        <li><a href="contact.html" class="text-gray-400 hover:text-white">Contact</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Shipping & Returns</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Contact</h3>
+                    <div class="space-y-2 text-gray-400">
+                        <p><i class="fas fa-map-marker-alt mr-2"></i> 123 Jewelry Street, Luxury District</p>
+                        <p><i class="fas fa-phone mr-2"></i> +1 (555) 123-4567</p>
+                        <p><i class="fas fa-envelope mr-2"></i> info@luxuryjewels.com</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 Luxury Jewels. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Shopping Cart Sidebar -->
+    <div id="cart-sidebar" class="fixed top-0 right-0 h-full w-96 bg-white shadow-2xl transform translate-x-full transition-transform duration-300 z-50">
+        <div class="p-6 h-full flex

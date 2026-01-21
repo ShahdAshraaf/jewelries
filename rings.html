@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rings Collection - Aura Jewelry Boutique</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="script.js" defer></script>
+</head>
+<body class="bg-white">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center">
+                        <a href="index.html" class="h-12 w-12 bg-pink-500 rounded-full flex items-center justify-center text-white font-bold text-xl">
+                            LJ
+                        </a>
+                        <span class="ml-3 text-2xl heading-font text-pink-600">Aura Jewelery</span>
+                    </div>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-pink-600 px-3 py-2 text-sm font-medium">Home</a>
+                    <a href="collections.html" class="text-gray-700 hover:text-pink-600 px-3 py-2 text-sm font-medium">Collections</a>
+                    <a href="rings.html" class="text-pink-600 px-3 py-2 text-sm font-medium border-b-2 border-pink-600">Rings</a>
+                    <a href="necklaces.html" class="text-gray-700 hover:text-pink-600 px-3 py-2 text-sm font-medium">Necklaces</a>
+                                         <a href="earrings.html" class="text-gray-700 hover:text-pink-600 px-3 py-2 text-sm font-medium">Earrings</a>
+                     <a href="Charms.html" class="text-gray-700 hover:text-pink-600 px-3 py-2 text-sm font-medium">Charms</a>
+                     <a href="bracelets.html" class="text-gray-700 hover:text-pink-600 px-3 py-2 text-sm font-medium">Bracelets</a>
+                     <a href="about.html" class="text-gray-700 hover:text-pink-600 px-3 py-2 text-sm font-medium">About</a>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <button class="p-2 text-gray-600 hover:text-pink-600">
+                        <i class="fas fa-search text-lg"></i>
+                    </button>
+                    <button class="p-2 text-gray-600 hover:text-pink-600 relative" onclick="toggleCart()">
+                        <i class="fas fa-shopping-bag text-lg"></i>
+                        <span class="absolute -top-1 -right-1 bg-pink-600 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center" id="cart-count">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Rings Header -->
+    <section class="bg-pink-50 py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold heading-font text-gray-800 mb-4">Rings Collection</h1>
+            <p class="text-xl text-gray-600">Symbolize your love with our exquisite ring collection</p>
+        </div>
+    </section>
+
+    <!-- Rings Products -->
+    <section class="py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold heading-font text-gray-800 mb-8 text-center">Jewelry Collection</h2>
+            
+            <!-- Horizontal Scrollable Product Row -->
+            <div class="product-row-container">
+                <div class="product-row">
+                    <!-- Ring Product 1 -->
+                    <div class="product-card-square bg-white rounded-2xl shadow-lg overflow-hidden group" data-price="1299">
+                        <div class="product-image-container">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/671045b3-19fa-4c6a-bb92-685a4cf6bdb7.png" alt="Diamond solitaire engagement ring" class="product-image" onerror="this.style.display='none'">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Eternal Love Solitaire</h3>
+                            <p class="product-description">Classic diamond engagement ring</p>
+                            <div class="product-rating">
+                                <div class="stars">
+                                    <i class="far fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                    <i class="far fa-star"></i>
+                    </div>
+                </div>
+                            <div class="product-price">$1,299</div>
+                            <button class="add-to-cart-btn" onclick="addToCart('Eternal Love Solitaire', 1299)">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                    </div>
+                </div>
+
+                    <!-- Ring Product 2 -->
+                    <div class="product-card-square bg-white rounded-2xl shadow-lg overflow-hidden group" data-price="899">
+                        <div class="product-image-container">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/c554e4cd-8e01-4740-973e-1891eea0094b.png" alt="Gold band ring" class="product-image" onerror="this.style.display='none'">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Classic Gold Band</h3>
+                            <p class="product-description">Timeless gold wedding band</p>
+                            <div class="product-rating">
+                                <div class="stars">
+                                    <i class="far fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                    <i class="far fa-star"></i>
+                    </div>
+                </div>
+                            <div class="product-price">$899</div>
+                            <button class="add-to-cart-btn" onclick="addToCart('Classic Gold Band', 899)">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                    </div>
+                </div>
+
+                    <!-- Ring Product 3 -->
+                    <div class="product-card-square bg-white rounded-2xl shadow-lg overflow-hidden group" data-price="1599">
+                        <div class="product-image-container">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/671045b3-19fa-4c6a-bb92-685a4cf6bdb7.png" alt="Three stone ring" class="product-image" onerror="this.style.display='none'">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Three Stone Diamond</h3>
+                            <p class="product-description">Past, present, and future ring</p>
+                            <div class="product-rating">
+                                <div class="stars">
+                                    <i class="far fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                    <i class="far fa-star"></i>
+                    </div>
+                </div>
+                            <div class="product-price">$1,599</div>
+                            <button class="add-to-cart-btn" onclick="addToCart('Three Stone Diamond', 1599)">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                    </div>
+                </div>
+
+                    <!-- Ring Product 4 -->
+                    <div class="product-card-square bg-white rounded-2xl shadow-lg overflow-hidden group" data-price="799">
+                        <div class="product-image-container">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/c554e4cd-8e01-4740-973e-1891eea0094b.png" alt="Silver ring" class="product-image" onerror="this.style.display='none'">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Elegant Silver Ring</h3>
+                            <p class="product-description">Beautiful silver statement ring</p>
+                            <div class="product-rating">
+                                <div class="stars">
+                                    <i class="far fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                    <i class="far fa-star"></i>
+                    </div>
+                </div>
+                            <div class="product-price">$799</div>
+                            <button class="add-to-cart-btn" onclick="addToCart('Elegant Silver Ring', 799)">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                    </div>
+                </div>
+
+                    <!-- Ring Product 5 -->
+                    <div class="product-card-square bg-white rounded-2xl shadow-lg overflow-hidden group" data-price="1899">
+                        <div class="product-image-container">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/671045b3-19fa-4c6a-bb92-685a4cf6bdb7.png" alt="Halo ring" class="product-image" onerror="this.style.display='none'">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Halo Diamond Ring</h3>
+                            <p class="product-description">Stunning halo setting ring</p>
+                            <div class="product-rating">
+                                <div class="stars">
+                                    <i class="far fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                    <i class="far fa-star"></i>
+                    </div>
+                </div>
+                            <div class="product-price">$1,899</div>
+                            <button class="add-to-cart-btn" onclick="addToCart('Halo Diamond Ring', 1899)">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                    </div>
+                </div>
+
+                    <!-- Ring Product 6 -->
+                    <div class="product-card-square bg-white rounded-2xl shadow-lg overflow-hidden group" data-price="649">
+                        <div class="product-image-container">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/c554e4cd-8e01-4740-973e-1891eea0094b.png" alt="Rose gold ring" class="product-image" onerror="this.style.display='none'">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Rose Gold Band</h3>
+                            <p class="product-description">Romantic rose gold ring</p>
+                            <div class="product-rating">
+                                <div class="stars">
+                                    <i class="far fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                    <i class="far fa-star"></i>
+                    </div>
+                </div>
+                            <div class="product-price">$649</div>
+                            <button class="add-to-cart-btn" onclick="addToCart('Rose Gold Band', 649)">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                    </div>
+                </div>
+
+                    <!-- Ring Product 7 -->
+                    <div class="product-card-square bg-white rounded-2xl shadow-lg overflow-hidden group" data-price="999">
+                        <div class="product-image-container">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/671045b3-19fa-4c6a-bb92-685a4cf6bdb7.png" alt="Vintage ring" class="product-image" onerror="this.style.display='none'">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Vintage Style Ring</h3>
+                            <p class="product-description">Antique-inspired design</p>
+                            <div class="product-rating">
+                                <div class="stars">
+                                    <i class="far fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                    <i class="far fa-star"></i>
+                    </div>
+                </div>
+                            <div class="product-price">$999</div>
+                            <button class="add-to-cart-btn" onclick="addToCart('Vintage Style Ring', 999)">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                    </div>
+                </div>
+
+                    <!-- Ring Product 8 -->
+                    <div class="product-card-square bg-white rounded-2xl shadow-lg overflow-hidden group" data-price="749">
+                        <div class="product-image-container">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/c554e4cd-8e01-4740-973e-1891eea0094b.png" alt="Stacking ring" class="product-image" onerror="this.style.display='none'">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Stacking Ring Set</h3>
+                            <p class="product-description">Perfect for layering</p>
+                            <div class="product-rating">
+                                <div class="stars">
+                                    <i class="far fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                    <i class="far fa-star"></i>
+                    </div>
+                </div>
+                            <div class="product-price">$749</div>
+                            <button class="add-to-cart-btn" onclick="addToCart('Stacking Ring Set', 749)">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                    </div>
+                </div>
+
+                    <!-- Ring Product 9 -->
+                    <div class="product-card-square bg-white rounded-2xl shadow-lg overflow-hidden group" data-price="1399">
+                        <div class="product-image-container">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/671045b3-19fa-4c6a-bb92-685a4cf6bdb7.png" alt="Emerald ring" class="product-image" onerror="this.style.display='none'">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Emerald Cut Ring</h3>
+                            <p class="product-description">Sophisticated emerald cut</p>
+                            <div class="product-rating">
+                                <div class="stars">
+                                    <i class="far fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                    <i class="far fa-star"></i>
+                    </div>
+                </div>
+                            <div class="product-price">$1,399</div>
+                            <button class="add-to-cart-btn" onclick="addToCart('Emerald Cut Ring', 1399)">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                    </div>
+                </div>
+
+                    <!-- Ring Product 10 -->
+                    <div class="product-card-square bg-white rounded-2xl shadow-lg overflow-hidden group" data-price="549">
+                        <div class="product-image-container">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/c554e4cd-8e01-4740-973e-1891eea0094b.png" alt="Minimalist ring" class="product-image" onerror="this.style.display='none'">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Minimalist Ring</h3>
+                            <p class="product-description">Simple and elegant design</p>
+                            <div class="product-rating">
+                                <div class="stars">
+                                    <i class="far fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                    <i class="far fa-star"></i>
+                    </div>
+                </div>
+                            <div class="product-price">$549</div>
+                            <button class="add-to-cart-btn" onclick="addToCart('Minimalist Ring', 549)">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                        </div>
+                    </div>
+                </div>
+
+            <!-- Navigation Arrows -->
+            <div class="product-navigation">
+                <button class="nav-arrow nav-arrow-left" onclick="scrollProducts('left')">
+                    <i class="fas fa-chevron-left"></i>
+                            </button>
+                <button class="nav-arrow nav-arrow-right" onclick="scrollProducts('right')">
+                    <i class="fas fa-chevron-right"></i>
+                            </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-6">
+                        <a href="index.html" class="h-10 w-10 bg-pink-600 rounded-full flex items-center justify-center text-white font-bold">
+                            LJ
+                        </a>
+                        <span class="ml-3 text-xl heading-font">Aura Jewelery</span>
+                    </div>
+                    <p class="text-gray-400 mb-4">Creating timeless pieces for life's special moments.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-pink-400"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-pink-400"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-pink-400"><i class="fab fa-pinterest-p"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-pink-400"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Shop</h3>
+                    <ul class="space-y-2">
+                        <li><a href="collections.html" class="text-gray-400 hover:text-white">All Jewelry</a></li>
+                        <li><a href="collections.html" class="text-gray-400 hover:text-white">New Arrivals</a></li>
+                        <li><a href="collections.html" class="text-gray-400 hover:text-white">Best Sellers</a></li>
+                        <li><a href="collections.html" class="text-gray-400 hover:text-white">Sale</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Information</h3>
+                    <ul class="space-y-2">
+                        <li><a href="about.html" class="text-gray-400 hover:text-white">About Us</a></li>
+                        <li><a href="contact.html" class="text-gray-400 hover:text-white">Contact</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Shipping & Returns</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Contact</h3>
+                    <div class="space-y-2 text-gray-400">
+                        <p><i class="fas fa-map-marker-alt mr-2"></i> 123 Jewelry Street, Luxury District</p>
+                        <p><i class="fas fa-phone mr-2"></i> +1 (555) 123-4567</p>
+                        <p><i class="fas fa-envelope mr-2"></i> info@luxuryjewels.com</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2025 Aura Jewelery. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Shopping Cart Sidebar -->
+    <div id="cart-sidebar" class="

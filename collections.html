@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Collections - Luxury Jewelry Boutique</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="script.js" defer></script>
+</head>
+<body class="bg-white">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center">
+                        <a href="index.html" class="h-12 w-12 bg-pink-500 rounded-full flex items-center justify-center text-white font-bold text-xl">
+                            LJ
+                        </a>
+                        <span class="ml-3 text-2xl heading-font text-pink-600">Aura Jewelery</span>
+                    </div>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-pink-600 px-3 py-2 text-sm font-medium">Home</a>
+                    <a href="collections.html" class="text-pink-600 px-3 py-2 text-sm font-medium border-b-2 border-pink-600">Collections</a>
+                    <a href="rings.html" class="text-gray-700 hover:text-pink-600 px-3 py-2 text-sm font-medium">Rings</a>
+                    <a href="necklaces.html" class="text-gray-700 hover:text-pink-600 px-3 py-2 text-sm font-medium">Necklaces</a>
+                    <a href="earrings.html" class="text-gray-700 hover:text-pink-600 px-3 py-2 text-sm font-medium">Earrings</a>
+                    <a href="Charms.html" class="text-gray-700 hover:text-pink-600 px-3 py-2 text-sm font-medium">Charms</a>
+                    <a href="bracelets.html" class="text-gray-700 hover:text-pink-600 px-3 py-2 text-sm font-medium">Bracelets</a>
+                    <a href="about.html" class="text-gray-700 hover:text-pink-600 px-3 py-2 text-sm font-medium">About</a>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <button class="p-2 text-gray-600 hover:text-pink-600">
+                        <i class="fas fa-search text-lg"></i>
+                    </button>
+                    <button class="p-2 text-gray-600 hover:text-pink-600 relative" onclick="toggleCart()">
+                        <i class="fas fa-shopping-bag text-lg"></i>
+                        <span class="absolute -top-1 -right-1 bg-pink-600 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center" id="cart-count">0</span>
+                    </button>
+                    <button class="md:hidden p-2 text-gray-600 hover:text-pink-600" onclick="toggleFilters()">
+                        <i class="fas fa-filter text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Collection Header -->
+    <section class="collection-header text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold heading-font mb-4">All Collections</h1>
+            <p class="text-xl opacity-90">Discover our complete range of exquisite jewelry pieces</p>
+        </div>
+    </section>
+
+    <!-- Filters and Products -->
+    <section class="py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row gap-8">
+                <!-- Filter Sidebar -->
+                <div id="filter-sidebar" class="filter-sidebar md:w-80 p-6 rounded-2xl">
+                    <h3 class="text-xl font-semibold mb-6">Filters</h3>
+                    
+                    <!-- Price Range -->
+                    <div class="mb-6">
+                        <h4 class="font-semibold mb-3">Price Range</h4>
+                        <input type="range" id="price-range" min="100" max="5000" step="100" value="5000" class="price-range w-full mb-2">
+                        <div class="flex justify-between text-sm text-gray-600">
+                            <span>$100</span>
+                            <span id="price-value">$5000</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Categories -->
+                    <div class="mb-6">
+                        <h4 class="font-semibold mb-3">Categories</h4>
+                        <div class="space-y-2">
+                            <label class="flex items-center">
+                                <input type="checkbox" class="mr-2"> Rings
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" class="mr-2"> Necklaces
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" class="mr-2"> Earrings
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" class="mr-2"> Bracelets
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" class="mr-2"> Charms
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <!-- Materials -->
+                    <div class="mb-6">
+                        <h4 class="font-semibold mb-3">Materials</h4>
+                        <div class="space-y-2">
+                            <label class="flex items-center">
+                                <input type="checkbox" class="mr-2"> Gold
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" class="mr-2"> Silver
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <button onclick="applyFilters()" class="w-full bg-pink-600 hover:bg-pink-700 text-white py-2 rounded-full font-semibold">
+                        Apply Filters
+                    </button>
+                </div>
+                
+                <!-- Products Grid -->
+                <div class="flex-1">
+                    <!-- Sort and View Options -->
+                    <div class="flex justify-between items-center mb-8">
+                        <p class="text-gray-600">Showing 24 products</p>
+                        <div class="flex items-center space-x-4">
+                            <select onchange="sortProducts(this.value)" class="border rounded-full px-3 py-2">
+                                <option value="featured">Featured</option>
+                                <option value="price-low">Price: Low to High</option>
+                                <option value="price-high">Price: High to Low</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <!-- Products -->
+                    <div class="product-row-container">
+                        <div class="product-row">
+                            <!-- Product 1 -->
+                            <div class="product-card-square bg-white rounded-2xl shadow-lg overflow-hidden group" data-price="1299">
+                                <div class="product-image-container">
+                                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/671045b3-19fa-4c6a-bb92-685a4cf6bdb7.png" alt="Diamond engagement ring with solitaire setting" class="product-image" onerror="this.style.display='none'">
+                                </div>
+                                <div class="product-info">
+                                    <h3 class="product-title">Eternal Love Ring</h3>
+                                    <p class="product-description">Classic solitaire diamond ring</p>
+                                    <div class="product-rating">
+                                        <div class="stars">
+                                            <i class="far fa-star"></i>
+                                            <i class="far fa-star"></i>
+                                            <i class="far fa-star"></i>
+                                            <i class="far fa-star"></i>
+                                            <i class="far fa-star"></i>
+                                        </div>
+                                    </div>
+                                    <div class="product-price">$1,299</div>
+                                    <button class="add-to-cart-btn" onclick="addToCart('Eternal Love Ring', 1299)">
+                                        <i class="fas fa-plus"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <!-- Product 2 -->
+                            <div class="product-card-square bg-white rounded-2xl shadow-lg overflow-hidden group" data-price="899">
+                                <div class="product-image-container">
+                                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/c554e4cd-8e01-4740-973e-1891eea0094b.png" alt="Pearl necklace with gold chain" class="product-image" onerror="this.style.display='none'">
+                                </div>
+                                <div class="product-info">
+                                    <h3 class="product-title">Pearl Elegance</h3>
+                                    <p class="product-description">Timeless pearl necklace</p>
+                                    <div class="product-rating">
+                                        <div class="stars">
+                                            <i class="far fa-star"></i>
+                                            <i class="far fa-star"></i>
+                                            <i class="far fa-star"></i>
+                                            <i class="far fa-star"></i>
+                                            <i class="far fa-star"></i>
+                                        </div>
+                                    </div>
+                                    <div class="product-price">$899</div>
+                                    <button class="add-to-cart-btn" onclick="addToCart('Pearl Elegance Necklace', 899)">
+                                        <i class="fas fa-plus"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Product 3 -->
+                            <div class="product-card-square bg-white rounded-2xl shadow-lg overflow-hidden group" data-price="750">
+                                <div class="product-image-container">
+                                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/671045b3-19fa-4c6a-bb92-685a4cf6bdb7.png" alt="Gold chain necklace" class="product-image" onerror="this.style.display='none'">
+                                </div>
+                                <div class="product-info">
+                                    <h3 class="product-title">Golden Heart Chain</h3>
+                                    <p class="product-description">Delicate gold chain with heart pendant</p>
+                                    <div class="product-rating">
+                                        <div class="stars">
+                                            <i class="far fa-star"></i>
+                                            <i class="far fa-star"></i>
+                                            <i class="far fa-star"></i>
+                                            <i class="far fa-star"></i>
+                                            <i class="far fa-star"></i>
+                                        </div>
+                                    </div>
+                                    <div class="product-price">$750</div>
+                                    <button class="add-to-cart-btn" onclick="addToCart('Golden Heart Chain', 750)">
+                                        <i class="fas fa-plus"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Product 4 -->
+                            <div class="product-card-square bg-white rounded-2xl shadow-lg overflow-hidden group" data-price="599">
+                                <div class="product-image-container">
+                                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/c554e4cd-8e01-4740-973e-1891eea0094b.png" alt="Gemstone earrings" class="product-image" onerror="this.style.display='none'">
+                                </div>
+                                <div class="product-info">
+                                    <h3 class="product-title">Gemstone Drop Earrings</h3>
+                                    <p class="product-description">Vibrant colored gemstone drops</p>
+                                    <div class="product-rating">
+                                        <div class="stars">
+                                            <i class="far fa-star"></i>
+                                            <i class="far fa-star"></i>
+                                            <i class="far fa-star"></i>
+                                            <i class="far fa-star"></i>
+                                            <i class="far fa-star"></i>
+                                        </div>
+                                    </div>
+                                    <div class="product-price">$599</div>
+                                    <button class="add-to-cart-btn" onclick="addToCart('Gemstone Drop Earrings', 599)">
+                                        <i class="fas fa-plus"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Product 5 -->
+                            <div class="product-card-square bg-white rounded-2xl shadow-lg overflow-hidden group" data-price="450">
+                                <div class="product-image-container">
+                                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/671045b3-19fa-4c6a-bb92-685a4cf6bdb7.png" alt="Diamond studs" class="product-image" onerror="this.style.display='none'">
+                                </div>
+                                <div class="product-info">
+                                    <h3 class="product-title">Classic Diamond Studs</h3>
+                                    <p class="product-description">Timeless diamond stud earrings</p>
+                                    <div class="product-rating">
+                                        <div class="stars">
+                                            <i class="far fa-star"></i>
+                                            <i class="far fa-star"></i>
+                                            <i class="far fa-star"></i>
+                                            <i class="far fa-star"></i>
+                                            <i class="far fa-star"></i>
+                                        </div>
+                                    </div>
+                                    <div class="product-price">$450</div>
+                                    <button class="add-to-cart-btn" onclick="addToCart('Classic Diamond Studs', 450)">
+                                        <i class="fas fa-plus"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Product 6 -->
+                            <div class="product-card-square bg-white rounded-2xl shadow-lg overflow-hidden group" data-price="320">
+                                <div class="product-image-container">
+                                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/c554e4cd-8e01-4740-973e-1891eea0094b.png" alt="Star charm" class="product-image" onerror="this.style.display='none'">
+                                </div>
+                                <div class="product-info">
+                                    <h3 class="product-title">Starlight Wish Charm</h3>
+                                    <p class="product-description">Magical star charm with moonstone</p>
+                                    <div class="product-rating">
+                                        <div class="stars">
+                                            <i class="far fa-star"></i>
+                                            <i class="far fa-star"></i>
+                                            <i class="far fa-star"></i>
+                                            <i class="far fa-star"></i>
+                                            <i class="far fa-star"></i>
+                                        </div>
+                                    </div>
+                                    <div class="product-price">$320</div>
+                                    <button class="add-to-cart-btn" onclick="addToCart('Starlight Wish Charm', 320)">
+                                        <i class="fas fa-plus"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Navigation Arrows -->
+                    <div class="product-navigation">
+                        <button class="nav-arrow nav-arrow-left" onclick="scrollProducts('left')">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <button class="nav-arrow nav-arrow-right" onclick="scrollProducts('right')">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                    
+                    <!-- Pagination -->
+                    <div class="flex justify-center mt-12">
+                        <nav class="flex space-x-2">
+                            <a href="#" onclick="goToPage(1)" data-page="1" class="pagination-page px-4 py-2 bg-pink-600 text-white rounded-full">1</a>
+                            <a href="#" onclick="goToPage(2)" data-page="2" class="pagination-page px-4 py-2 text-gray-600 hover:bg-pink-100 rounded-full">2</a>
+                            <a href="#" onclick="goToPage(3)" data-page="3" class="pagination-page px-4 py-2 text-gray-600 hover:bg-pink-100 rounded-full">3</a>
+                            <a href="#" onclick="goToPage(2)" class="px-4 py-2 text-gray-600 hover:bg-pink-100 rounded-full">Next →</a>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-6">
+                        <a href="index.html" class="h-10 w-10 bg-pink-600 rounded-full flex items-center justify-center text-white font-bold">
+                            LJ
+                        </a>
+                        <span class="ml-3 text-xl heading-font">Aura Jewelery</span>
+                    </div>
+                    <p class="text-gray-400 mb-4">Creating timeless pieces for life's special moments.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-pink-400"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-pink-400"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-pink-400"><i class="fab fa-pinterest-p"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-pink-400"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Shop</h3>
+                    <ul class="space-y-2">
+                        <li><a href="collections.html" class="text-gray-400 hover:text-white">All Jewelry</a></li>
+                        <li><a href="collections.html" class="text-gray-400 hover:text-white">New Arrivals</a></li>
+                        <li><a href="collections.html" class="text-gray-400 hover:text-white">Best Sellers</a></li>
+                        <li><a href="collections.html" class="text-gray-400 hover:text-white">Sale</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Information</h3>
+                    <ul class="space-y-2">
+                        <li><a href="about.html" class="text-gray-400 hover:text-white">About Us</a></li>
+                        <li><a href="contact.html" class="text-gray-400 hover:text-white">Contact</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Shipping & Returns</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Contact</h3>
+                    <div class="space-y-2 text-gray-400">
+                        <p><i class="fas fa-map-marker-alt mr-2"></i> 123 Jewelry Street, Luxury District</p>
+                        <p><i class="fas fa-phone mr-2"></i> +1 (555) 123-4567</p>
+                        <p><i class="fas fa-envelope mr-2"></i> info@luxuryjewels.com</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2025 Aura Jewels. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Shopping Cart Sidebar -->
+    <div id="cart-sidebar" class="fixed top-0 right-0 h-full w-96 bg-white shadow-2xl transform translate-x-full transition-transform duration-300 z-50">
+        <div class="p-6 h-full flex flex-col">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-xl font-semibold">Your Shopping Bag</h3>
+                <button onclick="toggleCart()" class="text-gray-400 hover:text-gray-600">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <div id="cart-items" class="flex-1 overflow-y-auto mb-4">
+                <div class="text-center py-12 text-gray-500" id="empty-cart">
+                    <i class="fas fa-shopping-bag text-4xl mb-4"></i>
+                    <p>Your bag is empty</p>
+                </div>
+            </div>
+            
+            <div class="border-t pt-4">
+                <div class="flex justify-between items-center mb-4">
+                    <span class="font-semibold">Total:</span>
+                    <span id="cart-total" class="font-bold text-pink-600">$0.00</span>
+                </div>
+                <button class="w-full bg-pink-600 hover:bg-pink-700 text-white py-3 rounded-full font-semibold transition duration-300">
+                    Checkout
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart overlay -->
+    <div id="cart-overlay" class="fixed inset-0 bg-black bg-opacity-50 z-40 hidden" onclick="toggleCart()"></div>
+</body>
+</html>
